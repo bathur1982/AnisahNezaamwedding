@@ -11,24 +11,24 @@
 .anim{animation:fadeUp .9s ease both}
 .petal{position:fixed;top:-20px;z-index:1;pointer-events:none;animation:fall linear infinite;font-size:18px}
 .topbar{background:#6d1a2d;color:#f9e6b8;padding:8px;font-size:12px;letter-spacing:3px}
-.hero{padding:35px 18px 30px;background:radial-gradient(circle at top,#ffd6e0,#fdeef3 60%,#fdeef3);border-bottom:3px double #c9a24b}
+.hero{padding:35px 18px 30px;background:#fdeef3;border-bottom:3px double #c9a24b}
 .script{font-family:'Great Vibes',cursive;font-size:52px;line-height:1.15;color:#6d1a2d;margin:10px 0 0;animation:float 3s ease-in-out infinite}
 .script-dengan{font-family:'Poppins',sans-serif;font-size:13px;letter-spacing:3px;color:#c9a24b;font-weight:600;margin:8px 0}
-.parents{background:#fff5f8;border:1px solid #f3c1d1;border-radius:16px;padding:16px;margin:18px auto;max-width:500px;line-height:1.8;font-size:13.5px;box-shadow:0 8px 20px rgba(109,26,45,.08)}
+.parents{background:#fdeef3;border:1px solid #f3a8c0;border-radius:16px;padding:16px;margin:18px auto;max-width:500px;line-height:1.8;font-size:13.5px}
 .parents b{color:#6d1a2d}
 .datebox{background:#6d1a2d;color:#fff;border-radius:18px;padding:16px;margin:15px auto;max-width:500px;box-shadow:0 10px 25px rgba(109,26,45,.25)}
 .datebox b{color:#f9e6b8;font-size:19px}
-.count{display:flex;justify-content:center;gap:10px;margin-top:14px}.count div{background:#fff5f8;color:#6d1a2d;border-radius:14px;padding:12px 0;width:72px;box-shadow:0 5px 15px rgba(0,0,0,.08)}.count b{font-size:24px;display:block;font-family:'Playfair Display',serif}
-.box{background:#fff5f8;border:1px solid #f3c1d1;border-radius:20px;padding:24px;margin:18px 12px;box-shadow:0 8px 25px rgba(0,0,0,.06);max-width:520px;margin-left:auto;margin-right:auto}
+.count{display:flex;justify-content:center;gap:10px;margin-top:14px}.count div{background:#fbd3e0;color:#6d1a2d;border:1px solid #f3a8c0;border-radius:14px;padding:12px 0;width:72px}.count b{font-size:24px;display:block;font-family:'Playfair Display',serif}
+.box{background:#fdeef3;border:1px solid #f3a8c0;border-radius:20px;padding:24px;margin:18px 12px;max-width:520px;margin-left:auto;margin-right:auto}
 .box h3{font-family:'Playfair Display',serif;color:#6d1a2d;font-size:21px;margin:0 0 12px}
 .box p{line-height:1.8;font-size:14.5px;color:#555}
 .btn{display:inline-block;background:#6d1a2d;color:#fff;padding:13px 26px;border-radius:30px;text-decoration:none;font-weight:600;margin:6px;font-size:14px}
 .btn-blue{background:#4285F4}.btn2{background:#25D366}
-input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #f3c1d1;border-radius:12px;font-size:14px;background:#fffdf8}
+input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #f3a8c0;border-radius:12px;font-size:14px;background:#fff0f5}
 .divider{font-size:20px;color:#c9a24b;letter-spacing:8px;margin:8px 0}
 .music{position:fixed;bottom:16px;right:16px;z-index:99;background:#6d1a2d;color:#fff;border:2px solid #f9e6b8;padding:13px 17px;border-radius:50px;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer}
 .footer{padding:25px 15px 70px;font-size:13px;color:#8a5a68;line-height:1.8}
-.contact-card{display:flex;align-items:center;gap:12px;background:#fdeef3;border:1px solid #f3c1d1;border-radius:16px;padding:12px 14px;margin:10px 0;text-align:left}
+.contact-card{display:flex;align-items:center;gap:12px;background:#fbd3e0;border:1px solid #f3a8c0;border-radius:16px;padding:12px 14px;margin:10px 0;text-align:left}
 .contact-card .avatar{width:48px;height:48px;min-width:48px;background:#6d1a2d;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
 .contact-card .info{flex:1}.contact-card .info b{color:#6d1a2d;font-size:14.5px;display:block}.contact-card .info span{font-size:13px;color:#777}
 .contact-card .btns{display:flex;flex-direction:column;gap:6px}
@@ -54,7 +54,8 @@ input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #f3c1d1;borde
 <button type="button" class="s-btn" id="btnBuka">💌 Buka Jemputan</button>
 <div style="font-size:11px;margin-top:15px;opacity:.7">🎵 Maher Zain - Baraka Allahu Lakuma</div>
 </div>
-<button class="music" id="btnLagu">🎵 Play Lagu</button>
+<iframe id="yt" width="1" height="1" style="position:fixed;bottom:0;left:0;opacity:0;pointer-events:none" src="https://www.youtube.com/embed/mHpTdsBbYRM?enablejsapi=1&autoplay=0&loop=1&playlist=mHpTdsBbYRM" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+<button class="music" id="btnLagu">🎵 Maher Zain - Play</button>
 <div class="topbar">✦ WALIMATUL URUS ✦ 30 . 01 . 2027 ✦ TAIPING ✦</div>
 <div class="hero anim">
 <div style="font-size:28px">🌸 💐 🌸</div>
@@ -85,15 +86,21 @@ input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #f3c1d1;borde
 <div class="box anim"><h3>🤲 TURUT MENGUNDANG</h3><p><b style="color:#6d1a2d">TUAN JAHJAHAH BIN MOHAMED YUNOOS<br>DAN<br>SEISI KELUARGA</b></p></div>
 <div class="footer"><div class="divider">✦ ✦ ✦</div><b style="color:#6d1a2d">Terima Kasih</b><br>Anisah Ali Binti Ajmel Ali dengan pasangan Nezaam Bin Jahjahah<br>30.01.2027 • Taiping<br>Terima Kasih Kerana Sudi Hadir ❤️</div>
 <script>
+var main=false;
 function bukaKad(){
   var s=document.getElementById('sampul');
-  if(s){ s.style.display='none'; }
+  if(s){s.classList.add('hide'); setTimeout(function(){s.style.display='none';},500);}
+  try{
+    var f=document.getElementById('yt');
+    if(f && f.contentWindow){f.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}','*');}
+    main=true;
+    var b=document.getElementById('btnLagu'); if(b) b.innerHTML='🎵 Maher Zain - Pause';
+  }catch(e){}
   window.scrollTo(0,0);
 }
 document.getElementById('btnBuka').addEventListener('click', bukaKad);
-document.getElementById('btnLagu').addEventListener('click', function(){
-  window.open('https://www.youtube.com/watch?v=mHpTdsBbYRM','_blank');
-});
+function toggleLagu(){try{var f=document.getElementById('yt');var b=document.getElementById('btnLagu');if(!main){f.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}','*');main=true;b.innerHTML='🎵 Maher Zain - Pause';}else{f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}','*');main=false;b.innerHTML='🎵 Maher Zain - Play';}}catch(e){}}
+document.getElementById('btnLagu').addEventListener('click', toggleLagu);
 var target=new Date("2027-01-30T09:00:00+08:00").getTime();setInterval(function(){var now=new Date().getTime();var diff=target-now;if(diff<0)diff=0;document.getElementById("d").innerHTML=Math.floor(diff/86400000);document.getElementById("h").innerHTML=Math.floor(diff%86400000/3600000);document.getElementById("m").innerHTML=Math.floor(diff%3600000/60000);document.getElementById("s").innerHTML=Math.floor(diff%60000/1000)},1000);
 </script>
 </body></html>
