@@ -29,7 +29,7 @@ input,select{width:100%;padding:12px;border-radius:10px;border:none;margin:8px 0
 <div>29 Januari 2027 • Taiping, Perak</div>
 <p style="color:#FF9A3D">No 3, Lorong Tun Salleh<br>34000 Taiping, Perak</p>
 <button class="btn" id="btnBuka">💌 BUKA JEMPUTAN</button>
-<div style="font-size:12px;margin-top:5px">🎵 Mehendi Laga Ke Rakhna</div>
+<div style="font-size:12px;margin-top:5px">🎵 Mehndi Hai Rachne Wali</div>
 </div>
 
 <div class="hero">
@@ -91,13 +91,9 @@ document.getElementById("s").innerHTML = Math.floor((diff%(1000*60))/1000);
 var lagu = document.getElementById("lagu");
 lagu.volume = 1.0;
 var main = false;
-var cubaBackup = false;
 function playLagu(){
 lagu.play().then(function(){document.getElementById("btnLagu").innerHTML="⏸ Pause";main=true;}).catch(function(){document.getElementById("btnLagu").innerHTML="🎵 Tekan Play";});
 }
-lagu.addEventListener("error", function(){
-if(!cubaBackup){cubaBackup=true;lagu.src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3";lagu.load();if(main){lagu.play();}}
-});
 document.getElementById("btnBuka").onclick = function(){
 document.getElementById("sampul").style.display="none";
 playLagu();
