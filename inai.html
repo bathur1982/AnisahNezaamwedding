@@ -19,7 +19,6 @@ body{margin:0;font-family:Georgia,serif;background:#0B3D2E;color:#fff;text-align
 .count b{font-size:22px;display:block}
 input,select{width:100%;padding:12px;border-radius:10px;border:none;margin:8px 0;font-size:15px}
 #btnLagu{position:fixed;bottom:15px;right:15px;z-index:100;background:#FF7A00;color:#fff;border:none;padding:10px 14px;border-radius:30px;font-weight:bold}
-#yt{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-10px;top:-10px}
 </style>
 </head>
 <body>
@@ -30,7 +29,7 @@ input,select{width:100%;padding:12px;border-radius:10px;border:none;margin:8px 0
 <div>29 Januari 2027 • Taiping, Perak</div>
 <p style="color:#FF9A3D">No 3, Lorong Tun Salleh<br>34000 Taiping, Perak</p>
 <button class="btn" id="btnBuka">💌 Buka Jemputan</button>
-<div style="font-size:12px;margin-top:10px">🎵 Mehendi Laga Ke Rakhna - Bollywood</div>
+<div style="font-size:12px;margin-top:10px">🎵 Mehendi Laga Ke Rakhna - Auto Play</div>
 </div>
 
 <div class="hero">
@@ -80,9 +79,8 @@ input,select{width:100%;padding:12px;border-radius:10px;border:none;margin:8px 0
 
 <div style="padding:20px;color:#FF7A00;font-size:12px">© 2027 Nezam & Anisah Ali • Malam Inai</div>
 
-<button id="btnLagu">🎵 Play - Mehendi Laga Ke Rakhna</button>
-
-<div id="yt"></div>
+<button id="btnLagu">🎵 Play</button>
+<audio id="lagu" loop playsinline preload="auto" src="lagu.mp3"></audio>
 
 <script>
 var target = new Date("2027-01-29T20:00:00").getTime();
@@ -95,26 +93,19 @@ document.getElementById("h").innerHTML = Math.floor((diff%(1000*60*60*24))/(1000
 document.getElementById("m").innerHTML = Math.floor((diff%(1000*60*60))/(1000*60));
 document.getElementById("s").innerHTML = Math.floor((diff%(1000*60))/1000);
 },1000);
-
-var main=false;
-var ytLoaded=false;
-function loadYT(){
-if(ytLoaded) return; ytLoaded=true;
-document.getElementById("yt").innerHTML='<iframe width="1" height="1" src="https://www.youtube.com/embed/Jb2sC2LkL2o?autoplay=1&loop=1&playlist=Jb2sC2LkL2o&controls=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
-document.getElementById("btnLagu").innerHTML="⏸ Pause - Mehendi Laga Ke Rakhna";
-main=true;
-}
-function stopYT(){
-document.getElementById("yt").innerHTML='';
-document.getElementById("btnLagu").innerHTML="🎵 Play - Mehendi Laga Ke Rakhna";
-main=false; ytLoaded=false;
+var lagu = document.getElementById("lagu");
+lagu.volume = 1.0;
+var main = false;
+function playLagu(){
+lagu.play().then(function(){document.getElementById("btnLagu").innerHTML="⏸ Pause";main=true;}).catch(function(){document.getElementById("btnLagu").innerHTML="🎵 Tekan Play";});
 }
 document.getElementById("btnBuka").onclick = function(){
 document.getElementById("sampul").style.display="none";
-loadYT();
+playLagu();
 };
 document.getElementById("btnLagu").onclick = function(){
-if(main){stopYT();} else {loadYT();}
+if(main){lagu.pause();main=false;this.innerHTML="🎵 Play";}
+else{playLagu();}
 };
 document.getElementById("btnRsvp").onclick = function(e){
 e.preventDefault();
