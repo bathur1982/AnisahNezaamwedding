@@ -29,6 +29,7 @@ input,select{width:100%;padding:12px;border-radius:10px;border:none;margin:8px 0
 <div>29 Januari 2027 • Taiping, Perak</div>
 <p style="color:#FF9A3D">No 3, Lorong Tun Salleh<br>34000 Taiping, Perak</p>
 <button class="btn" id="btnBuka">💌 Buka Jemputan</button>
+<div style="font-size:12px;margin-top:10px">🎵 Lagu: Bollywood Mehendi</div>
 </div>
 
 <div class="hero">
@@ -78,8 +79,8 @@ input,select{width:100%;padding:12px;border-radius:10px;border:none;margin:8px 0
 
 <div style="padding:20px;color:#FF7A00;font-size:12px">© 2027 Nezam & Anisah Ali • Malam Inai</div>
 
-<button id="btnLagu">🎵 Play Lagu</button>
-<audio id="lagu" loop playsinline preload="auto" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3"></audio>
+<button id="btnLagu">🎵 Play Lagu Bollywood</button>
+<audio id="lagu" loop playsinline preload="auto" src="https://cdn.pixabay.com/audio/2023/10/24/audio_0a1a0b2c3d.mp3"></audio>
 
 <script>
 var target = new Date("2027-01-29T20:00:00").getTime();
@@ -103,7 +104,7 @@ document.getElementById("sampul").style.display="none";
 playLagu();
 };
 document.getElementById("btnLagu").onclick = function(){
-if(main){lagu.pause();main=false;this.innerHTML="🎵 Play Lagu";}
+if(main){lagu.pause();main=false;this.innerHTML="🎵 Play Lagu Bollywood";}
 else{playLagu();}
 };
 document.getElementById("btnRsvp").onclick = function(e){
