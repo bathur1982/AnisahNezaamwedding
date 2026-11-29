@@ -83,4 +83,4 @@ function toggleLagu(){try{var b=document.getElementById('btnLagu');if(!main){aud
 document.getElementById('btnLagu').addEventListener('click',toggleLagu);
 var target=new Date("2027-01-29T20:00:00+08:00").getTime();setInterval(function(){var now=new Date().getTime();var diff=target-now;if(diff<0)diff=0;document.getElementById("d").innerHTML=Math.floor(diff/86400000);document.getElementById("h").innerHTML=Math.floor(diff%86400000/3600000);document.getElementById("m").innerHTML=Math.floor(diff%3600000/60000);document.getElementById("s").innerHTML=Math.floor(diff%60000/1000)},1000);
 </script>
-</body></html
+</body></html>
