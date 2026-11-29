@@ -79,7 +79,7 @@ input,select{width:100%;padding:12px;border-radius:10px;border:none;margin:8px 0
 <div style="padding:20px;color:#FF7A00;font-size:12px">© 2027 Nezam & Anisah Ali • Malam Inai</div>
 
 <button id="btnLagu">🎵 Play</button>
-<audio id="lagu" loop><source src="https://cdn.pixabay.com/download/audio/2023/09/25/audio_5e3b0c1a1c.mp3" type="audio/mpeg"></audio>
+<audio id="lagu" loop preload="auto"><source src="https://www.bensound.com/bensound-music/bensound-tenderness.mp3" type="audio/mpeg"></audio>
 
 <script>
 var target = new Date("2027-01-29T20:00:00").getTime();
@@ -93,12 +93,11 @@ document.getElementById("m").innerHTML = Math.floor((diff%(1000*60*60))/(1000*60
 document.getElementById("s").innerHTML = Math.floor((diff%(1000*60))/1000);
 },1000);
 var lagu = document.getElementById("lagu");
+lagu.volume = 1.0;
 var main = false;
 document.getElementById("btnBuka").onclick = function(){
 document.getElementById("sampul").style.display="none";
-lagu.play().catch(function(){});
-document.getElementById("btnLagu").innerHTML="⏸ Pause";
-main = true;
+lagu.play().then(function(){document.getElementById("btnLagu").innerHTML="⏸ Pause";main=true;}).catch(function(){alert("Tekan butang Play kat bawah kanan ye");});
 };
 document.getElementById("btnLagu").onclick = function(){
 if(main){lagu.pause();main=false;this.innerHTML="🎵 Play";}
