@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malam Inai - Nezam & Anisah Ali</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0B3D2E;color:#FF7A00;text-align:center;font-family:Arial,sans-serif}
+.sampul{min-height:100vh;background:#0B3D2E;display:flex;align-items:center;justify-content:center;padding:20px}
+.sampul-box{background:#0B3D2E;color:#FF7A00;border:3px solid #FF7A00;border-radius:24px;padding:30px 20px;max-width:420px;width:100%}
+.sampul-box h1{font-size:32px;color:#FF7A00;margin:10px 0}
+.sampul-box p{font-size:14px;line-height:1.7;color:#FF7A00}
+.buka-btn{background:#FF7A00;color:#0B3D2E;border:none;padding:18px;border-radius:30px;width:100%;font-size:18px;font-weight:bold;margin-top:18px;cursor:pointer}
+.isi{display:none;max-width:480px;margin:0 auto;padding:20px;background:#0B3D2E;min-height:100vh}
+.top{background:#0B3D2E;color:#FF7A00;border:2px solid #FF7A00;border-radius:24px;padding:28px 18px}
+.top h2{font-size:42px;color:#FF7A00;font-family:Georgia,serif;line-height:1.1}
+.top h3{font-size:24px;color:#FFA500;margin:10px 0}
+.top p{color:#FF7A00}
+.count{display:flex;gap:8px;justify-content:center;margin:16px 0}
+.count div{background:#FF7A00;color:#0B3D2E;border-radius:14px;padding:12px 8px;min-width:68px}
+.count b{font-size:22px;display:block}
+.count span{font-size:11px}
+.card{background:#0B3D2E;color:#FF7A00;border:2px solid #FF7A00;border-radius:20px;padding:20px;margin:14px 0}
+.card h4{color:#FFA500;font-size:19px;margin-bottom:8px}
+.card p{font-size:14px;line-height:1.8;color:#FF7A00}
+.map-btn{display:block;background:#FF7A00;color:#0B3D2E;text-align:center;padding:14px;border-radius:30px;text-decoration:none;font-weight:bold;margin-top:12px}
+.music-btn{background:#FF7A00;color:#0B3D2E;border:none;padding:12px 14px;border-radius:30px;font-weight:bold;margin:4px;cursor:pointer;font-size:13px}
+audio{width:100%;margin-top:10px}
+</style>
+</head>
+<body>
+
+<div class="sampul" id="sampul">
+  <div class="sampul-box">
+    <div style="font-size:70px;">💌</div>
+    <h1>Anda Dijemput</h1>
+    <p><b>Malam Inai</b><br>Nezam & Anisah Ali<br><br>29 Januari 2027<br>Taiping, Perak</p>
+    <button class="buka-btn" onclick="buka()">✉️ BUKA SAMPUL NI</button>
+  </div>
+</div>
+
+<div class="isi" id="isi">
+  <div class="top">
+    <p>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+    <p style="margin-top:12px;letter-spacing:3px;font-size:11px;">✦ MALAM INAI ✦</p>
+    <h2>Nezam<br>&<br>Anisah Ali</h2>
+    <h3>29 Januari 2027</h3>
+    <p>No 3, Lorong Tun Salleh<br>34000 Taiping, Perak</p>
+    <div class="count">
+      <div><b id="d">0</b><span>HARI</span></div>
+      <div><b id="h">0</b><span>JAM</span></div>
+      <div><b id="m">0</b><span>MINIT</span></div>
+      <div><b id="s">0</b><span>SAAT</span></div>
+    </div>
+    <p style="font-weight:bold;">🎵 LAGU BOLLYWOOD 🎵</p>
+    <p id="status" style="font-size:13px;margin:8px 0;">Sedang main: London Thumakda</p>
+    <button class="music-btn" onclick="tukarLagu(0)">💃 London Thumakda</button>
+    <button class="music-btn" onclick="tukarLagu(1)">💃 Baby Doll</button>
+    <button class="music-btn" onclick="tukarLagu(2)">💃 Chikni Chameli</button>
+    <br>
+    <button class="music-btn" onclick="mainLagu()">▶️ MAIN</button>
+    <button class="music-btn" onclick="stopLagu()">⏸️ STOP</button>
+    <audio id="lagu" loop controls playsinline preload="auto"></audio>
+  </div>
+
+  <div class="card">
+    <h4>💃 Tentatif Majlis</h4>
+    <p>🌅 <b>Sebelum Asar</b><br>Doa Selamat<br><br>🕌 <b>Lepas Asar</b><br>Inai Pengantin Lelaki<br><br>🌙 <b>Lepas Tu</b><br>Inai Pengantin Perempuan</p>
+  </div>
+
+  <div class="card">
+    <h4>📍 Lokasi Majlis</h4>
+    <p><b>No 3, Lorong Tun Salleh</b><br>34000 Taiping, Perak</p>
+    <a class="map-btn" href="https://maps.google.com/?q=No+3+Lorong+Tun+Salleh+34000+Taiping+Perak" target="_blank">📍 BUKA WAZE / MAPS</a>
+  </div>
+
+  <div class="card">
+    <h4>🤲 Doa Untuk Pengantin</h4>
+    <p><i>"Barakallahu laka wa baraka alaika wa jama'a bainakuma fii khair"</i><br><br>Semoga Nezam & Anisah Ali bahagia sampai ke Jannah. Amin ❤️</p>
+  </div>
+
+  <p style="font-size:11px;padding:10px;">Nezam ❤️ Anisah Ali • 29 Jan 2027 • Taiping</p>
+</div>
+
+<script>
+var laguList = [
+  "https://archive.org/download/Ultimate_Bollywood_201503/London%20Thumakda%20-%20Labh%20Janjua%2CSonu%20Kakkar%20Neha%20Kakkar.mp3",
+  "https://archive.org/download/Ultimate_Bollywood_201503/Baby%20Doll%20-%20Meet%20Bros%20Anjjan%20Ft.%20Kanika%20Kapoor.mp3",
+  "https://archive.org/download/Ultimate_Bollywood_201503/Chikni%20Chameli.mp3"
+];
+var namaLagu = ["London Thumakda - Queen 💃", "Baby Doll 💃", "Chikni Chameli 💃"];
+var current = 0;
+var a = document.getElementById('lagu');
+a.src = laguList[0];
+function buka(){
+  document.getElementById('sampul').style.display='none';
+  document.getElementById('isi').style.display='block';
+  window.scrollTo(0,0);
+}
+function mainLagu(){ a.play(); document.getElementById('status').innerHTML='▶️ Sedang main: ' + namaLagu[current]; }
+function stopLagu(){ a.pause(); document.getElementById('status').innerHTML='⏸️ Lagu stop'; }
+function tukarLagu(i){ current=i; a.src=laguList[i]; a.play(); document.getElementById('status').innerHTML='▶️ Sedang main: ' + namaLagu[current]; }
+var target=new Date('2027-01-29T16:00:00').getTime();
+setInterval(function(){
+  var now=new Date().getTime();
+  var diff=target-now;
+  if(diff<0) diff=0;
+  document.getElementById('d').innerHTML=Math.floor(diff/(1000*60*60*24));
+  document.getElementById('h').innerHTML=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  document.getElementById('m').innerHTML=Math.floor((diff%(1000*60*60))/(1000*60));
+  document.getElementById('s').innerHTML=Math.floor((diff%(1000*60))/1000);
+},1000);
+</script>
+</body>
+</html>
