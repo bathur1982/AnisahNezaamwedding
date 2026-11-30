@@ -20,8 +20,6 @@ body{background:#0F3E2E;color:#FF8C00;text-align:center;font-family:'Cormorant G
 .card h4{color:#FFA500;font-size:22px;margin-bottom:8px}
 .card p{font-size:15px;line-height:1.8;color:#FF8C00;font-family:Arial,sans-serif}
 .map-btn{display:block;background:#FF7A00;color:#fff;text-align:center;padding:14px;border-radius:30px;text-decoration:none;font-weight:bold;margin-top:12px;font-family:Arial,sans-serif}
-.music-btn{background:#FF7A00;color:#fff;border:none;padding:12px 14px;border-radius:30px;font-weight:bold;margin:4px;cursor:pointer;font-family:Arial,sans-serif}
-audio{width:100%;margin-top:10px}
 .count{display:flex;gap:8px;justify-content:center;margin:16px 0}
 .count div{background:#FF7A00;color:#0F3E2E;border-radius:14px;padding:12px 8px;min-width:68px;font-family:Arial,sans-serif}
 .count b{font-size:22px;display:block}
@@ -37,8 +35,7 @@ audio{width:100%;margin-top:10px}
     <p class="tarikh">29 Januari 2027 • Taiping, Perak</p>
     <p class="alamat">No 3, Lorong Tun Salleh<br>34000 Taiping, Perak</p>
     <button class="buka-btn" onclick="buka()">💌 BUKA JEMPUTAN</button>
-    <p style="font-size:13px;margin-top:14px;font-family:Arial,sans-serif;color:#FF8C00;">🎵 Saajanji Ghar Aaye</p>
-    <p id="status1" style="font-size:12px;font-family:Arial,sans-serif;color:#fff;">Tekan BUKA JEMPUTAN untuk buka & main lagu</p>
+    <p style="font-size:12px;margin-top:12px;font-family:Arial,sans-serif;color:#fff;">Tekan untuk buka - lagu akan auto main</p>
   </div>
 </div>
 
@@ -50,18 +47,6 @@ audio{width:100%;margin-top:10px}
     <div><b id="h">0</b><span>JAM</span></div>
     <div><b id="m">0</b><span>MINIT</span></div>
     <div><b id="s">0</b><span>SAAT</span></div>
-  </div>
-  <div class="card">
-    <h4>🎵 Lagu Bollywood</h4>
-    <p id="status">Sedang main: London Thumakda</p>
-    <button class="music-btn" onclick="tukarLagu(0)">💃 London Thumakda</button>
-    <button class="music-btn" onclick="tukarLagu(1)">💃 Baby Doll</button>
-    <button class="music-btn" onclick="tukarLagu(2)">💃 Chikni Chameli</button>
-    <br>
-    <button class="music-btn" onclick="mainLagu()">▶️ MAIN</button>
-    <button class="music-btn" onclick="stopLagu()">⏸️ STOP</button>
-    <audio id="lagu" loop controls playsinline preload="auto"></audio>
-    <p style="font-size:11px;color:#fff;margin-top:6px;">Kalau bro dah upload lagu.mp3 (Saajanji), dia akan main lagu tu</p>
   </div>
   <div class="card">
     <h4>💃 Tentatif Majlis</h4>
@@ -79,36 +64,15 @@ audio{width:100%;margin-top:10px}
   <p style="font-size:11px;color:#FF8C00;font-family:Arial,sans-serif;">Nezam ❤️ Anisah Ali • 29 Jan 2027 • Taiping</p>
 </div>
 
+<audio id="lagu" loop playsinline preload="auto" src="https://upload.wikimedia.org/wikipedia/commons/transcoded/5/52/Raga_Durga.ogg/Raga_Durga.ogg.mp3"></audio>
+
 <script>
-var laguList = [
-  "lagu.mp3",
-  "https://archive.org/download/Ultimate_Bollywood_201503/London%20Thumakda%20-%20Labh%20Janjua%2CSonu%20Kakkar%20Neha%20Kakkar.mp3",
-  "https://archive.org/download/Ultimate_Bollywood_201503/Baby%20Doll%20-%20Meet%20Bros%20Anjjan%20Ft.%20Kanika%20Kapoor.mp3",
-  "https://archive.org/download/Ultimate_Bollywood_201503/Chikni%20Chameli.mp3"
-];
-var namaLagu = ["Saajanji Ghar Aaye (lagu.mp3) 💃", "London Thumakda 💃", "Baby Doll 💃", "Chikni Chameli 💃"];
-var a = document.getElementById('lagu');
-var current = 1;
-a.src = laguList[1];
 function buka(){
   document.getElementById('sampul').style.display='none';
   document.getElementById('isi').style.display='block';
   window.scrollTo(0,0);
-  // try lagu.mp3 dulu (Saajanji), kalau takde, main London Thumakda
-  var test = new Audio();
-  test.src = "lagu.mp3";
-  test.oncanplay = function(){ a.src="lagu.mp3"; current=0; a.play(); document.getElementById('status').innerHTML='▶️ Sedang main: ' + namaLagu[0]; document.getElementById('status1').innerHTML='▶️ Sedang main: Saajanji Ghar Aaye'; };
-  test.onerror = function(){ a.src=laguList[1]; current=1; a.play(); document.getElementById('status').innerHTML='▶️ Sedang main: ' + namaLagu[1]; document.getElementById('status1').innerHTML='▶️ Sedang main: London Thumakda'; };
-}
-function mainLagu(){ a.play(); document.getElementById('status').innerHTML='▶️ Sedang main: ' + namaLagu[current]; }
-function stopLagu(){ a.pause(); document.getElementById('status').innerHTML='⏸️ Lagu stop'; }
-function tukarLagu(i){
-  // i 0=London, 1=Baby, 2=Chikni - map ke laguList 1,2,3
-  var map = [1,2,3];
-  current = map[i];
-  a.src = laguList[current];
+  var a=document.getElementById('lagu');
   a.play();
-  document.getElementById('status').innerHTML='▶️ Sedang main: ' + namaLagu[current];
 }
 var target=new Date('2027-01-29T16:00:00').getTime();
 setInterval(function(){
