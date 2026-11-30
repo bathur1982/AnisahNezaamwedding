@@ -3,41 +3,48 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Malam Inai - Nezam & Anisah Ali</title>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<title>Malam Inai Nezam & Anisah Ali</title>
 <style>
-* { margin:0; padding:0; box-sizing:border-box; }
-body { font-family:'Poppins', sans-serif; background:#071F18; color:#fff; text-align:center; }
-.cover { min-height:100vh; background:linear-gradient(180deg,#0B3D2E 0%,#071F18 60%,#0B3D2E 100%); padding:30px 18px 20px; }
-.frame { border:1px solid rgba(255,215,130,0.6); border-radius:26px; padding:26px 16px 20px; max-width:480px; margin:0 auto; background:rgba(255,255,255,0.04); box-shadow:0 20px 60px rgba(0,0,0,0.4); }
-.bismillah { font-family:'Cormorant Garamond', serif; color:#FFD98A; font-size:15px; }
-.jemputan { margin-top:14px; font-size:11px; letter-spacing:5px; color:#FFB85C; }
-.script { font-family:'Great Vibes', cursive; color:#FFC86B; font-size:58px; line-height:1.05; margin:14px 0 6px; }
-.nama { font-family:'Cormorant Garamond', serif; font-size:30px; font-weight:600; }
-.garis { width:70px; height:1px; background:#FFC86B; margin:14px auto; }
-.tarikh-box { background:rgba(255,200,107,0.12); border:1px solid rgba(255,200,107,0.35); border-radius:16px; padding:14px; margin:14px 0; }
-.tarikh-box b { color:#FFC86B; font-size:16px; }
-.tarikh-box p { font-size:13px; color:#FFE9C2; line-height:1.6; margin-top:4px; }
-.btn-gold { background:linear-gradient(180deg,#FFD98A,#FF7A00); color:#3A1A00; border:none; padding:16px 28px; border-radius:30px; font-size:16px; font-weight:700; margin:10px 0; width:100%; cursor:pointer; box-shadow:0 10px 25px rgba(255,122,0,0.4); }
-.btn-ghost { background:transparent; color:#FFD98A; border:1px solid #FFD98A; padding:11px 14px; border-radius:30px; font-size:13px; margin:4px; cursor:pointer; }
-.section { max-width:480px; margin:16px auto; background:#FFF9EF; color:#2B1A0A; border-radius:22px; padding:22px 18px; }
-.section h3 { font-family:'Cormorant Garamond', serif; font-size:24px; color:#0B3D2E; margin-bottom:8px; }
-.section p { font-size:14px; line-height:1.8; color:#4A3A28; }
-.footer { padding:18px; font-size:11px; color:#FFD98A; }
+body{margin:0;background:#0B3D2E;color:#fff;text-align:center;font-family:Arial,sans-serif}
+.box{max-width:480px;margin:0 auto;padding:28px 18px}
+h1{color:#FFC86B;font-size:48px;margin:10px 0;font-family:Georgia,serif}
+h2{font-size:26px;margin:5px 0}
+.tarikh{background:#FF7A00;color:#fff;padding:14px;border-radius:14px;margin:16px 0;font-weight:bold}
+.btn{background:#FFC86B;color:#3A1A00;border:none;padding:16px 28px;border-radius:30px;font-size:17px;font-weight:bold;width:100%;margin:10px 0}
+.btn2{background:#fff;color:#0B3D2E;border:none;padding:12px 18px;border-radius:30px;font-size:14px;font-weight:bold;margin:4px}
+.card{background:#FFF9EF;color:#222;border-radius:18px;padding:20px;margin:16px 0}
+.card h3{color:#0B3D2E;margin-bottom:8px}
 </style>
 </head>
 <body>
-
-<div class="cover">
-  <div class="frame">
-    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-    <div class="jemputan">✦ JEMPUTAN MAJLIS ✦</div>
-    <div class="script">Malam Inai</div>
-    <div class="nama">Nezam & Anisah Ali</div>
-    <div class="garis"></div>
-    <p style="font-size:13px; color:#FFE9C2; line-height:1.7;">Dengan penuh syukur & kasih sayang,<br>kami menjemput Dato / Datin / Tuan / Puan / Encik / Cik<br>ke Majlis Malam Inai kami.</p>
-    <div class="tarikh-box">
-      <b>✦ 29 Januari 2027 • Khamis ✦</b>
-      <p>No 3, Lorong Tun Salleh<br>34000 Taiping, Perak</p>
-    </div>
-    <button class="btn-gold" onclick="mainLagu()">💌 BUKA JEMPUTAN - MAIN LAGU BOL
+<div class="box">
+<p>JEMPUTAN MAJLIS</p>
+<h1>Malam Inai</h1>
+<h2>Nezam & Anisah Ali</h2>
+<p>Dengan penuh syukur kami menjemput anda ke majlis kami.</p>
+<div class="tarikh">29 JANUARI 2027<br>No 3, Lorong Tun Salleh<br>34000 Taiping, Perak</div>
+<button class="btn" onclick="mainLagu()">💌 BUKA JEMPUTAN - TEKAN SINI</button>
+<p id="status">Tekan butang atas untuk buka & main lagu</p>
+<button class="btn2" onclick="mainLagu()">▶️ MAIN LAGU</button>
+<button class="btn2" onclick="stopLagu()">⏸️ STOP</button>
+<div class="card">
+<h3>📍 Lokasi</h3>
+<p>No 3, Lorong Tun Salleh<br>34000 Taiping, Perak</p>
+<br><a href="https://maps.google.com/?q=No+3+Lorong+Tun+Salleh+34000+Taiping+Perak" target="_blank" style="background:#0B3D2E;color:#fff;padding:12px 20px;border-radius:30px;text-decoration:none;font-weight:bold;">📍 Buka Maps</a>
+</div>
+<div class="card">
+<h3>🕒 Tentatif</h3>
+<p><b>Sebelum Asar</b><br>Doa Selamat<br><br><b>Lepas Asar</b><br>Inai Pengantin Lelaki<br><br><b>Lepas Tu</b><br>Inai Pengantin Perempuan</p>
+</div>
+<div class="card">
+<h3>💌 Doa</h3>
+<p>Semoga Nezam & Anisah Ali bahagia hingga ke Jannah. Amin.</p>
+</div>
+</div>
+<audio id="lagu" loop playsinline preload="auto" src="https://upload.wikimedia.org/wikipedia/commons/transcoded/5/52/Raga_Durga.ogg/Raga_Durga.ogg.mp3"></audio>
+<script>
+function mainLagu(){var a=document.getElementById('lagu');a.play();document.getElementById('status').innerHTML='▶️ Lagu sedang main...';}
+function stopLagu(){var a=document.getElementById('lagu');a.pause();document.getElementById('status').innerHTML='⏸️ Lagu stop';}
+</script>
+</body>
+</html>
