@@ -3,48 +3,55 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Malam Inai Nezam & Anisah Ali</title>
+<title>Nezam ❤️ Anisah Ali - Malam Inai</title>
 <style>
-body{margin:0;background:#0B3D2E;color:#fff;text-align:center;font-family:Arial,sans-serif}
-.box{max-width:480px;margin:0 auto;padding:28px 18px}
-h1{color:#FFC86B;font-size:48px;margin:10px 0;font-family:Georgia,serif}
-h2{font-size:26px;margin:5px 0}
-.tarikh{background:#FF7A00;color:#fff;padding:14px;border-radius:14px;margin:16px 0;font-weight:bold}
-.btn{background:#FFC86B;color:#3A1A00;border:none;padding:16px 28px;border-radius:30px;font-size:17px;font-weight:bold;width:100%;margin:10px 0}
-.btn2{background:#fff;color:#0B3D2E;border:none;padding:12px 18px;border-radius:30px;font-size:14px;font-weight:bold;margin:4px}
-.card{background:#FFF9EF;color:#222;border-radius:18px;padding:20px;margin:16px 0}
-.card h3{color:#0B3D2E;margin-bottom:8px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#FFF5E6;color:#4A0E0E;text-align:center;font-family:Arial,sans-serif}
+.envelope{min-height:100vh;background:#7A1020;display:flex;align-items:center;justify-content:center;padding:20px}
+.env-box{background:#FFF5E6;border-radius:24px;padding:30px 20px;max-width:420px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.env-box .big{font-size:70px}
+.env-box h1{font-size:32px;color:#7A1020;margin:10px 0}
+.env-box p{font-size:14px;line-height:1.7;color:#5A2A2A}
+.open-btn{background:#7A1020;color:#fff;border:none;padding:18px;border-radius:30px;width:100%;font-size:18px;font-weight:bold;margin-top:18px}
+.main{display:none;max-width:480px;margin:0 auto;padding:20px}
+.top-card{background:#7A1020;color:#FFF5E6;border-radius:24px;padding:28px 18px}
+.top-card h2{font-size:44px;color:#FFD98A;font-family:Georgia,serif;line-height:1.1}
+.top-card h3{font-size:26px;margin:10px 0}
+.gold{color:#FFD98A}
+.count{display:flex;gap:8px;justify-content:center;margin:16px 0}
+.count div{background:#FFF5E6;color:#7A1020;border-radius:14px;padding:12px 8px;min-width:68px}
+.count b{font-size:22px;display:block}
+.count span{font-size:11px}
+.card{background:#fff;border:1px solid #E8C99A;border-radius:20px;padding:20px;margin:14px 0;text-align:left}
+.card h4{color:#7A1020;font-size:19px;margin-bottom:8px;text-align:center}
+.card p{font-size:14px;line-height:1.8;text-align:center}
+.map-btn{display:block;background:#7A1020;color:#fff;text-align:center;padding:14px;border-radius:30px;text-decoration:none;font-weight:bold;margin-top:12px}
+.music-btn{background:#FFD98A;color:#7A1020;border:none;padding:12px 16px;border-radius:30px;font-weight:bold;margin:5px}
 </style>
 </head>
 <body>
-<div class="box">
-<p>JEMPUTAN MAJLIS</p>
-<h1>Malam Inai</h1>
-<h2>Nezam & Anisah Ali</h2>
-<p>Dengan penuh syukur kami menjemput anda ke majlis kami.</p>
-<div class="tarikh">29 JANUARI 2027<br>No 3, Lorong Tun Salleh<br>34000 Taiping, Perak</div>
-<button class="btn" onclick="mainLagu()">💌 BUKA JEMPUTAN - TEKAN SINI</button>
-<p id="status">Tekan butang atas untuk buka & main lagu</p>
-<button class="btn2" onclick="mainLagu()">▶️ MAIN LAGU</button>
-<button class="btn2" onclick="stopLagu()">⏸️ STOP</button>
-<div class="card">
-<h3>📍 Lokasi</h3>
-<p>No 3, Lorong Tun Salleh<br>34000 Taiping, Perak</p>
-<br><a href="https://maps.google.com/?q=No+3+Lorong+Tun+Salleh+34000+Taiping+Perak" target="_blank" style="background:#0B3D2E;color:#fff;padding:12px 20px;border-radius:30px;text-decoration:none;font-weight:bold;">📍 Buka Maps</a>
+
+<!-- SAMPUL -->
+<div class="envelope" id="sampul">
+  <div class="env-box">
+    <div class="big">💌</div>
+    <h1>Anda Dijemput</h1>
+    <p><b>Malam Inai</b><br>Nezam & Anisah Ali<br><br>29 Januari 2027<br>Taiping, Perak</p>
+    <button class="open-btn" onclick="buka()">✉️ BUKA SAMPUL NI</button>
+    <p style="margin-top:12px;font-size:12px;">Tekan untuk buka jemputan & dengar lagu</p>
+  </div>
 </div>
-<div class="card">
-<h3>🕒 Tentatif</h3>
-<p><b>Sebelum Asar</b><br>Doa Selamat<br><br><b>Lepas Asar</b><br>Inai Pengantin Lelaki<br><br><b>Lepas Tu</b><br>Inai Pengantin Perempuan</p>
-</div>
-<div class="card">
-<h3>💌 Doa</h3>
-<p>Semoga Nezam & Anisah Ali bahagia hingga ke Jannah. Amin.</p>
-</div>
-</div>
-<audio id="lagu" loop playsinline preload="auto" src="https://upload.wikimedia.org/wikipedia/commons/transcoded/5/52/Raga_Durga.ogg/Raga_Durga.ogg.mp3"></audio>
-<script>
-function mainLagu(){var a=document.getElementById('lagu');a.play();document.getElementById('status').innerHTML='▶️ Lagu sedang main...';}
-function stopLagu(){var a=document.getElementById('lagu');a.pause();document.getElementById('status').innerHTML='⏸️ Lagu stop';}
-</script>
-</body>
-</html>
+
+<!-- ISI JEMPUTAN -->
+<div class="main" id="isi">
+  <div class="top-card">
+    <p>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+    <p style="margin-top:12px;letter-spacing:3px;font-size:11px;">✦ MALAM INAI ✦</p>
+    <h2>Nezam<br>&<br>Anisah Ali</h2>
+    <h3 class="gold">29 Januari 2027</h3>
+    <p>No 3, Lorong Tun Salleh<br>34000 Taiping, Perak</p>
+    <div class="count">
+      <div><b id="d">0</b><span>HARI</span></div>
+      <div><b id="h">0</b><span>JAM</span></div>
+      <div><b id="m">0</b><span>MINIT</span></div>
+     
